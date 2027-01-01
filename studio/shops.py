@@ -1,9 +1,9 @@
-"""A little shopfront for each project, on the street below the room."""
+"""A compact shopfront for each project, on the street below the room."""
 from xml.sax.saxutils import escape
 
-from pixels import label, luminance, mix, n, pixel_text, poly, rect, text_width, wrap
+from pixels import luminance, mix, n, pixel_text, poly, rect, text_width
 
-W, H = 480, 264
+W, H = 240, 206
 
 STYLE = """
 .a{animation:a 2.4s steps(1) infinite}
@@ -95,16 +95,16 @@ def render(name, repo, display, th):
 
     # brick wall, pavement
     s.append(rect(0, 0, W, H, wall))
-    bricks = "".join("M%d %dh16v2h-16z" % (c * 40 + (20 if r % 2 else 0) + 6, 8 + r * 12) for r in range(20) for c in range(-1, 12))
+    bricks = "".join("M%d %dh16v2h-16z" % (c * 40 + (20 if r % 2 else 0) + 6, 6 + r * 12) for r in range(15) for c in range(-1, 6))
     s.append('<path d="%s" fill="%s"/>' % (bricks, mix(wall, "#ffffff" if th["night"] else "#000000", 0.07)))
-    s += [rect(0, 242, W, 22, th["pave"]), rect(0, 242, W, 3, th["pave_line"])]
-    s += [rect(30 + k * 84, 245, 2, 19, th["pave_line"]) for k in range(6)]
+    s += [rect(0, 188, W, 18, th["pave"]), rect(0, 188, W, 3, th["pave_line"])]
+    s += [rect(28 + k * 60, 191, 2, 15, th["pave_line"]) for k in range(4)]
 
     # sign
-    size = min(4.4, 400 / (len(name) * 6 - 1))
-    tx, ty = (W - text_width(name, size)) / 2, 39 - 3.5 * size
-    s += [rect(20, 14, W - 40, 50, th["card"]),
-          rect(20, 14, W - 40, 50, "none", 'stroke="%s" stroke-width="3"' % accent)]
+    size = min(3.7, 204 / (len(name) * 6 - 1))
+    tx, ty = (W - text_width(name, size)) / 2, 30 - 3.5 * size
+    s += [rect(9, 10, W - 18, 40, th["card"]),
+          rect(9, 10, W - 18, 40, "none", 'stroke="%s" stroke-width="3"' % accent)]
     if th["night"]:
         s.append('<g class="e"><g filter="url(#neon)">%s</g>%s</g>'
                  % (pixel_text(name, tx, ty, size, accent), pixel_text(name, tx, ty, size, mix(accent, "#ffffff", 0.72))))
@@ -112,28 +112,23 @@ def render(name, repo, display, th):
         s.append(pixel_text(name, tx, ty, size, mix(accent, "#1c1630", 0.45 if luminance(accent) > 0.55 else 0.1)))
 
     # awning with a scalloped edge
-    stripe = (W - 24) / 16
-    for k in range(16):
+    stripe = (W - 12) / 10
+    for k in range(10):
         c = accent if k % 2 == 0 else "#fff6ea"
         if th["night"]:
             c = mix(c, "#1b1838", 0.18)
-        ax = 12 + k * stripe
-        s += [rect(ax, 72, stripe + 0.4, 20, c), rect(ax + 3, 92, stripe - 6, 5, c)]
-    s.append(rect(12, 72, W - 24, 3, "#000000", 'opacity="0.14"'))
+        ax = 6 + k * stripe
+        s += [rect(ax, 56, stripe + 0.4, 15, c), rect(ax + 3, 71, stripe - 6, 5, c)]
+    s.append(rect(6, 56, W - 12, 3, "#000000", 'opacity="0.14"'))
 
-    # window display on the left, what the project does on the right
-    s += [rect(22, 108, 132, 126, th["frame_dark"]), rect(26, 112, 124, 118, th["frame"])]
-    s += DISPLAYS.get(display, crate)(32, 118, 112, 92)
-    s += [rect(26, 214, 124, 5, th["frame_light"]), poly([(44, 118), (62, 118), (38, 210), (32, 210), (32, 164)], "#ffffff", 'opacity="0.08"')]
-    s += [rect(166, 108, 294, 126, th["card"], 'rx="4"')]
-    lines = wrap(repo["description"] or "No description yet.", 15, 270)
-    if len(lines) > 4:
-        lines = lines[:4]
-        lines[3] = lines[3][:30].rstrip(" ,.") + "…"
-    for k, line in enumerate(lines):
-        s.append(label(line, 179, 133 + k * 21, 15, th["card_text"]))
-    if lang["name"]:
-        s += [rect(179, 212, 10, 10, accent if th["night"] else lang["color"]), label(lang["name"], 196, 222, 14, th["card_muted"])]
+    # window display on the left, door on the right
+    s += [rect(12, 82, 128, 106, th["frame_dark"]), rect(15, 85, 122, 103, th["frame"])]
+    s += DISPLAYS.get(display, crate)(20, 89, 112, 92)
+    s.append(poly([(32, 89), (50, 89), (26, 181), (20, 181), (20, 135)], "#ffffff", 'opacity="0.08"'))
+    door = mix(accent, "#1b1838", 0.35 if th["night"] else 0.12)
+    s += [rect(154, 82, 70, 106, th["frame_dark"]), rect(159, 87, 60, 101, door),
+          rect(167, 95, 44, 46, th["lamp"] if th["night"] else th["glass"]), rect(187, 95, 4, 46, door), rect(167, 116, 44, 4, door),
+          rect(167, 151, 44, 28, mix(door, "#000000", 0.15)), rect(208, 145, 5, 5, th["lamp"])]
     s.append('</g><rect x="1" y="1" width="%d" height="%d" rx="13" fill="none" stroke="%s" stroke-width="2"/></svg>'
              % (W - 2, H - 2, th["border"]))
     return "\n".join(s) + "\n"
