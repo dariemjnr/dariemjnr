@@ -1,0 +1,33 @@
+name: Skyline banner
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # every day at 03:17 UTC
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Draw the skyline
+        env:
+          # Add a SKYLINE_TOKEN secret if you want private contributions counted too.
+          GITHUB_TOKEN: ${{ secrets.SKYLINE_TOKEN || secrets.GITHUB_TOKEN }}
+        run: python3 skyline/skyline.py --user "${{ github.repository_owner }}" --out-dir skyline
+
+      - name: Save the new images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add skyline/*.svg
+          if git diff --cached --quiet; then
+            echo "Nothing changed today."
+          else
+            git commit -m "Redraw skyline banner"
+            git push
+          fi
