@@ -28,6 +28,10 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nothing changed today."
           else
+            # A new ?v= value makes GitHub fetch the new image instead of a cached copy.
+            stamp=$(date -u +%Y%m%d%H%M)
+            sed -i -E "s/(skyline-(dark|light)\.svg)(\?v=[0-9]+)?/\1?v=${stamp}/g" README.md
+            git add README.md
             git commit -m "Redraw skyline banner"
             git push
           fi
