@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "17 */3 * * *"   # every three hours, to keep the weather fresh
   push:
-    branches: [main, room-with-a-city-view]
+    branches: [main]
     paths: ["studio/**", ".github/workflows/studio.yml"]
   workflow_dispatch:          # lets you run it by hand from the Actions tab
 
