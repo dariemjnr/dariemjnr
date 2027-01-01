@@ -1,0 +1,41 @@
+name: Studio
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # every three hours, to keep the weather fresh
+  push:
+    branches: [main]
+    paths: ["studio/**", ".github/workflows/studio.yml"]
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: studio
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Draw the room and the shops
+        env:
+          # Add a SKYLINE_TOKEN secret if you want private contributions counted too.
+          # Private repositories are never named in the pictures, whichever token is used.
+          GITHUB_TOKEN: ${{ secrets.SKYLINE_TOKEN || secrets.GITHUB_TOKEN }}
+        run: python3 studio/build.py --user "${{ github.repository_owner }}" --out-dir "$RUNNER_TEMP/pictures"
+
+      - name: Publish to the output branch
+        # The branch holds a single commit that is replaced each time, so the
+        # pictures never pile up in the history of main.
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan output
+          git rm -rfq .
+          cp "$RUNNER_TEMP"/pictures/*.svg .
+          git add -- *.svg
+          git commit -qm "Redraw the studio"
+          git push --force origin output

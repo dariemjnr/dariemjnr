@@ -1,5 +1,12 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="skyline/skyline-dark.svg?v=202701011405">
-  <source media="(prefers-color-scheme: light)" srcset="skyline/skyline-light.svg?v=202701011405">
-  <img alt="Naandam Dariem's GitHub contributions drawn as a city skyline" src="skyline/skyline-dark.svg?v=202701011405" width="100%">
-</picture>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dariemjnr/dariemjnr/output/room-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dariemjnr/dariemjnr/output/room-light.svg"><img alt="Naandam's room in pixel art. The window looks out over a city where each building is one day of GitHub contributions, and a monitor shows the latest public commits." src="https://raw.githubusercontent.com/dariemjnr/dariemjnr/output/room-dark.svg" width="100%"></picture>
+</p>
+
+<p align="center"><sub>Every building is one day of the last year: the more I shipped, the taller it is. The window has the weather in Abuja, the monitor scrolls my latest public commits, and the shelf holds a book for each language I write.</sub></p>
+
+<p align="center">
+  <a href="https://github.com/dariemjnr/logtint"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dariemjnr/dariemjnr/output/shop-logtint-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dariemjnr/dariemjnr/output/shop-logtint-light.svg"><img alt="logtint: follow log files in the terminal, colored by level" src="https://raw.githubusercontent.com/dariemjnr/dariemjnr/output/shop-logtint-dark.svg" width="410"></picture></a>
+  <a href="https://github.com/dariemjnr/globenook"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dariemjnr/dariemjnr/output/shop-globenook-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dariemjnr/dariemjnr/output/shop-globenook-light.svg"><img alt="globenook: ready-made CesiumJS map examples and TypeScript helpers" src="https://raw.githubusercontent.com/dariemjnr/dariemjnr/output/shop-globenook-dark.svg" width="410"></picture></a>
+  <a href="https://github.com/dariemjnr/fogscout"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dariemjnr/dariemjnr/output/shop-fogscout-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dariemjnr/dariemjnr/output/shop-fogscout-light.svg"><img alt="fogscout: find common mistakes in Battle for Wesnoth maps and scenarios" src="https://raw.githubusercontent.com/dariemjnr/dariemjnr/output/shop-fogscout-dark.svg" width="410"></picture></a>
+  <a href="https://github.com/dariemjnr/meterpane"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dariemjnr/dariemjnr/output/shop-meterpane-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dariemjnr/dariemjnr/output/shop-meterpane-light.svg"><img alt="meterpane: a small live dashboard for CPU, memory and disk use" src="https://raw.githubusercontent.com/dariemjnr/dariemjnr/output/shop-meterpane-dark.svg" width="410"></picture></a>
+</p>

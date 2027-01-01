@@ -1,0 +1,15 @@
+{
+  "sign": "NAANDAM",
+  "city": {
+    "name": "Abuja",
+    "latitude": 9.0765,
+    "longitude": 7.3986,
+    "timezone": "Africa/Lagos"
+  },
+  "projects": [
+    {"repo": "logtint", "display": "logs"},
+    {"repo": "globenook", "display": "globe"},
+    {"repo": "fogscout", "display": "map"},
+    {"repo": "meterpane", "display": "meters"}
+  ]
+}
