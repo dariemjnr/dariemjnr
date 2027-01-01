@@ -98,18 +98,3 @@ def label(text, x, y, size, fill, extra="", mono=False):
               else "-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif")
     return '<text x="%s" y="%s" font-family="%s" font-size="%s" fill="%s"%s>%s</text>' % (
         n(x), n(y), family, n(size), fill, " " + extra if extra else "", escape(text))
-
-
-def wrap(text, size, width):
-    """Break text into lines that fit, using rough sans-serif letter widths."""
-    def measure(part):
-        return size * sum(0.34 if c in "iljtfrI.,:;'-() " else 0.9 if c in "mwMW" else 0.72 if c.isupper() else 0.6
-                          for c in part)
-    lines = [""]
-    for word in text.split():
-        trial = (lines[-1] + " " + word).strip()
-        if measure(trial) > width and lines[-1]:
-            lines.append(word)
-        else:
-            lines[-1] = trial
-    return lines
