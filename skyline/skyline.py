@@ -439,13 +439,10 @@ def render(data, theme_name):
     s.append('<line x1="0" y1="%d" x2="%d" y2="%d" stroke="%s" opacity="%s"/>'
              % (top, WIDTH, top, th["rule"], th["rule_opacity"]))
     stats = [
-        (fmt(data["stars"]), "STARS EARNED"),
-        (fmt(data["followers"]), "FOLLOWERS"),
-        (fmt(data["repos"]), "PUBLIC REPOS"),
         (fmt(longest), "LONGEST STREAK"),
         (fmt(current), "CURRENT STREAK"),
     ]
-    step = (WIDTH - 80) / len(stats)
+    step = 240
     for k, (value, label) in enumerate(stats):
         x = 40 + k * step
         s.append('<text x="%.1f" y="%d" font-family="%s" font-size="22" font-weight="700" fill="%s">%s</text>'
